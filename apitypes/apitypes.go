@@ -68,6 +68,46 @@ type TldEntry struct {
 	Groups []string `json:"groups"` // group slugs, alphabetical; may be empty
 }
 
+// TldRequirementField is one registry-required intake field for a TLD, as
+// name.com's GET /core/v1/domaininfo/requirements/{tld} reports it. Type is
+// one of string | notice | acknowledgement | enum. Options carries the enum
+// choices (each with its own dependent fields); Fields carries nested fields
+// of a string/enum option; RequiredWhen marks a conditional field.
+type TldRequirementField struct {
+	Name         string                 `json:"name"`                  // upstream key, e.g. "intended-use"
+	Description  string                 `json:"description,omitempty"` // what the registry wants
+	Type         string                 `json:"type"`                  // string | notice | acknowledgement | enum
+	Label        string                 `json:"label,omitempty"`
+	Required     bool                   `json:"required"`              // false for notice/optional fields
+	Value        string                 `json:"value,omitempty"`       // acknowledgement: the value to echo back
+	Validation   string                 `json:"validation,omitempty"`  // e.g. valid_email
+	Options      []TldRequirementOption  `json:"options,omitempty"`
+	Fields       []TldRequirementField  `json:"fields,omitempty"`      // nested/dependent fields
+	RequiredWhen string                 `json:"requiredWhen,omitempty"`
+}
+
+// TldRequirementOption is one enum choice; Fields lists the dependent
+// fields that become relevant when this option is selected.
+type TldRequirementOption struct {
+	Value  string                `json:"value"`
+	Label  string                `json:"label,omitempty"`
+	Fields []TldRequirementField `json:"fields,omitempty"`
+}
+
+// TldRequirements is GET /v1/tlds/{tld}/requirements: the intake fields the
+// registry demands at registration time, plus the notices that must be
+// shown. Fields is empty for TLDs with no special requirements. The server
+// proxies name.com and caches; the CLI renders/prompts; the order carries
+// the answers back.
+type TldRequirements struct {
+	TLD    string                `json:"tld"` // no leading dot
+	Fields []TldRequirementField `json:"fields"`
+	// Notices are registry texts the customer must see before registering
+	// (type notice), split out so clients can display them without walking
+	// Fields.
+	Notices []string `json:"notices,omitempty"`
+}
+
 // SearchResult is one availability row.
 //
 // PurchasePrice and RenewalPrice are INDICATIVE 1-year discovery prices for
@@ -200,7 +240,13 @@ type CreateOrderRequest struct {
 	Registrant     *Registrant      `json:"registrant,omitempty"`
 	RoleContacts   *RoleContacts    `json:"roleContacts,omitempty"`
 	ContactSetID   string           `json:"contactSetId,omitempty"`
-	UseSavedMethod *bool            `json:"useSavedMethod,omitempty"`
+	UseSavedMethod *bool             `json:"useSavedMethod,omitempty"`
+	// TLDRequirements carries the answers to a registry's per-TLD intake
+	// fields (see TldRequirements), keyed by field name exactly as the
+	// requirements endpoint names them. Values are validated server-side
+	// against the live requirements before payment; an unknown key or an
+	// empty required value fails the order with 422 tld_requirements.
+	TLDRequirements map[string]string `json:"tldRequirements,omitempty"`
 }
 
 // RoleContacts carries the non-registrant WHOIS roles. Every pointer is
@@ -219,6 +265,9 @@ type OrderItemInput struct {
 	Domain   string `json:"domain"`
 	Years    int    `json:"years,omitempty"`
 	AuthCode string `json:"authCode,omitempty"`
+	// Per-domain requirement answers for multi-domain orders; a nil map
+	// inherits the order-level TLDRequirements.
+	TLDRequirements map[string]string `json:"tldRequirements,omitempty"`
 }
 
 // OrderItem is one domain inside a multi-domain order, with its own price
