@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "почта:",
   "domains.contacts.fldPhone": "телефон:",
   "domains.contacts.fldAddress": "адрес:",
-  "domains.contacts.fldState": "регион:"
+  "domains.contacts.fldState": "регион:",
+  "requirements.short": "Показать требования реестра для TLD",
+  "requirements.long": "Перечисляет поля, которые требует реестр для этого TLD (например, intended-use для .cat, PIN для .it), и уведомления, которые нужно показать до регистрации. Используйте имена полей с 'register --req поле=значение'. Пустой вывод означает, что особых требований нет.",
+  "tldreq.none": "Особых требований реестра для .{{.TLD}} нет.",
+  "tldreq.notice": "Уведомление реестра: {{.Text}}",
+  "tldreq.invalidOption": "Выберите одно из перечисленных значений."
 }

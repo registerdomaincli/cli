@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "ईमेल:",
   "domains.contacts.fldPhone": "फ़ोन:",
   "domains.contacts.fldAddress": "पता:",
-  "domains.contacts.fldState": "राज्य:"
+  "domains.contacts.fldState": "राज्य:",
+  "requirements.short": "TLD की रजिस्ट्री आवश्यकताएँ दिखाएँ",
+  "requirements.long": "इस TLD के लिए रजिस्ट्री द्वारा मांगे गए फ़ील्ड (जैसे .cat intended-use, .it PIN) और पंजीकरण से पहले दिखाने योग्य सूचनाएँ सूचीबद्ध करता है। फ़ील्ड नाम 'register --req field=value' के साथ उपयोग करें। खाली आउटपुट का अर्थ है कि TLD की कोई विशेष आवश्यकता नहीं है।",
+  "tldreq.none": ".{{.TLD}} के लिए कोई विशेष रजिस्ट्री आवश्यकता नहीं।",
+  "tldreq.notice": "रजिस्ट्री सूचना: {{.Text}}",
+  "tldreq.invalidOption": "सूचीबद्ध मानों में से एक चुनें।"
 }

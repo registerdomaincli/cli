@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "البريد:",
   "domains.contacts.fldPhone": "الهاتف:",
   "domains.contacts.fldAddress": "العنوان:",
-  "domains.contacts.fldState": "الولاية:"
+  "domains.contacts.fldState": "الولاية:",
+  "requirements.short": "اعرض متطلبات السجل لنطاق TLD",
+  "requirements.long": "يسرد الحقول التي يطلبها السجل لهذا النطاق الأعلى (مثل intended-use لـ .cat و PIN لـ .it) والإشعارات التي يجب عرضها قبل التسجيل. استخدم أسماء الحقول مع 'register --req field=value'. المخرجات الفارغة تعني أنه لا توجد متطلبات خاصة.",
+  "tldreq.none": "لا توجد متطلبات خاصة من السجل لـ .{{.TLD}}.",
+  "tldreq.notice": "إشعار السجل: {{.Text}}",
+  "tldreq.invalidOption": "اختر إحدى القيم المدرجة."
 }

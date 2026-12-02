@@ -178,6 +178,15 @@ func (c *Client) TLDs(group string) (apitypes.TldCatalog, error) {
 	return out, err
 }
 
+// TLDRequirements fetches the registry intake fields for one TLD (no
+// leading dot). An empty Fields list means the TLD has no special
+// requirements — the common case.
+func (c *Client) TLDRequirements(tld string) (apitypes.TldRequirements, error) {
+	var out apitypes.TldRequirements
+	err := c.do(http.MethodGet, "/v1/tlds/"+url.PathEscape(tld)+"/requirements", nil, &out)
+	return out, err
+}
+
 // Quote fetches the authoritative pre-order price. years is ignored for
 // transfers. currency is the billing currency requested for the quote;
 // empty means the server's default. discount is an optional discount code;

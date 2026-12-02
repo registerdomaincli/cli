@@ -251,6 +251,7 @@ func NewRootCmd(version string) *cobra.Command {
 	root.AddCommand(newBillingCmd(app))
 	root.AddCommand(newPaymentMethodsCmd(app))
 	root.AddCommand(newTLDsCmd(app))
+	root.AddCommand(newRequirementsCmd(app))
 	root.AddCommand(newLegalCmd(app))
 	root.AddCommand(newDomainsCmd(app))
 	root.AddCommand(newDNSCmd(app))

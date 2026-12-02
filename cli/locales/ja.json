@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "メール:",
   "domains.contacts.fldPhone": "電話:",
   "domains.contacts.fldAddress": "住所:",
-  "domains.contacts.fldState": "都道府県:"
+  "domains.contacts.fldState": "都道府県:",
+  "requirements.short": "TLD のレジストリ要件を表示",
+  "requirements.long": "この TLD についてレジストリが求める入力フィールド（例: .cat の intended-use、.it の PIN）と、登録前に表示すべき注意書きを一覧表示します。フィールド名は 'register --req field=value' で使用します。出力が空の場合は特別な要件はありません。",
+  "tldreq.none": ".{{.TLD}} に特別なレジストリ要件はありません。",
+  "tldreq.notice": "レジストリの注意: {{.Text}}",
+  "tldreq.invalidOption": "一覧の値から 1 つ選んでください。"
 }

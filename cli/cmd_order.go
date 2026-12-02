@@ -27,6 +27,7 @@ func newRegisterCmd(app *App) *cobra.Command {
 	var dryRun, noWait bool
 	var rf registrantFlags
 	var rolf roleFlags
+	var reqFlags tldReqFlags
 	cmd := &cobra.Command{
 		Use:   "register <domain...>",
 		Short: i18n.T("register.short"),
@@ -65,6 +66,17 @@ func newRegisterCmd(app *App) *cobra.Command {
 				ContactSetID: setID,
 				DiscountCode: discount,
 			}
+			if !dryRun {
+				answers, err := reqFlags.collect()
+				if err != nil {
+					return err
+				}
+				answers, err = resolveTLDRequirements(cmd, app, args, answers)
+				if err != nil {
+					return err
+				}
+				req.TLDRequirements = answers
+			}
 			if len(args) == 1 {
 				req.Domain = args[0]
 			} else {
@@ -101,6 +113,7 @@ func newRegisterCmd(app *App) *cobra.Command {
 	cmd.Flags().StringVar(&discount, "discount", "", "apply the discount code with this name to the order")
 	addRegistrantFlags(cmd, &rf)
 	addRoleFlags(cmd, &rolf)
+	reqFlags.add(cmd)
 	return cmd
 }
 

@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "email:",
   "domains.contacts.fldPhone": "phone:",
   "domains.contacts.fldAddress": "address:",
-  "domains.contacts.fldState": "state:"
+  "domains.contacts.fldState": "state:",
+  "requirements.short": "Show a TLD's registry requirements",
+  "requirements.long": "Lists the intake fields a registry demands for this TLD (e.g. .cat intended-use, .it PIN) and the notices that must be shown before registering. Use the field names with 'register --req field=value'. Empty output means the TLD has no special requirements.",
+  "tldreq.none": "No special registry requirements for .{{.TLD}}.",
+  "tldreq.notice": "Registry notice: {{.Text}}",
+  "tldreq.invalidOption": "Choose one of the listed values."
 }
