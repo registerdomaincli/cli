@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "邮箱：",
   "domains.contacts.fldPhone": "电话：",
   "domains.contacts.fldAddress": "地址：",
-  "domains.contacts.fldState": "省/州："
+  "domains.contacts.fldState": "省/州：",
+  "requirements.short": "显示 TLD 的注册局要求",
+  "requirements.long": "列出该 TLD 注册时注册局要求的资料字段（如 .cat 的 intended-use、.it 的 PIN）以及注册前必须展示的提示。字段名配合 'register --req 字段=值' 使用。输出为空表示该 TLD 无特殊要求。",
+  "tldreq.none": "TLD .{{.TLD}} 无特殊注册局要求。",
+  "tldreq.notice": "注册局提示：{{.Text}}",
+  "tldreq.invalidOption": "请从列出的值中选择。"
 }

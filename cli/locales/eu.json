@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "posta:",
   "domains.contacts.fldPhone": "telefonoa:",
   "domains.contacts.fldAddress": "helbidea:",
-  "domains.contacts.fldState": "probintzia:"
+  "domains.contacts.fldState": "probintzia:",
+  "requirements.short": "Erakutsi TLD baten erregistro-baldintzak",
+  "requirements.long": "TLD honek erregistratzeko eskatzen dituen eremuak zerrendatzen ditu (adib. .cat-eko intended-use, .it-eko PIN) eta erregistratu aurretik erakutsi beharreko oharrak. Eremu-izenak erabili 'register --req eremu=balioa' komandoarekin. Irteera hutsa esaten du TLD honek baldintza berezirik ez duela.",
+  "tldreq.none": "Ez dago .{{.TLD}}-rako erregistro-baldintza berezirik.",
+  "tldreq.notice": "Erregistro-oharra: {{.Text}}",
+  "tldreq.invalidOption": "Aukeratu zerrendatutako balioetako bat."
 }

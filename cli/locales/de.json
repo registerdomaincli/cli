@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "e-mail:",
   "domains.contacts.fldPhone": "telefon:",
   "domains.contacts.fldAddress": "adresse:",
-  "domains.contacts.fldState": "bundesland:"
+  "domains.contacts.fldState": "bundesland:",
+  "requirements.short": "Registrierungsanforderungen einer TLD anzeigen",
+  "requirements.long": "Listet die Felder auf, die die Registry für diese TLD verlangt (z. B. intended-use für .cat, PIN für .it), sowie die Hinweise, die vor der Registrierung angezeigt werden müssen. Feldnamen mit 'register --req feld=wert' verwenden. Leere Ausgabe bedeutet: keine besonderen Anforderungen.",
+  "tldreq.none": "Keine besonderen Anforderungen der Registry für .{{.TLD}}.",
+  "tldreq.notice": "Registry-Hinweis: {{.Text}}",
+  "tldreq.invalidOption": "Wählen Sie einen der aufgelisteten Werte."
 }

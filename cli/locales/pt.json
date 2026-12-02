@@ -252,5 +252,10 @@
   "domains.contacts.fldEmail": "correio:",
   "domains.contacts.fldPhone": "telefone:",
   "domains.contacts.fldAddress": "endereço:",
-  "domains.contacts.fldState": "província:"
+  "domains.contacts.fldState": "província:",
+  "requirements.short": "Mostrar os requisitos do registro para um TLD",
+  "requirements.long": "Lista os campos exigidos pelo registro para este TLD (p. ex. intended-use de .cat, PIN de .it) e os avisos a mostrar antes de registar. Use os nomes dos campos com 'register --req campo=valor'. Uma saída vazia significa que o TLD não tem requisitos especiais.",
+  "tldreq.none": "Não há requisitos especiais do registro para .{{.TLD}}.",
+  "tldreq.notice": "Aviso do registro: {{.Text}}",
+  "tldreq.invalidOption": "Escolha um dos valores listados."
 }
