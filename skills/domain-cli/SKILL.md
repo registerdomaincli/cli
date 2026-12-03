@@ -203,13 +203,13 @@ human to configure a connector and restart.
   `list_records`, `create_record`, `update_record`, `delete_record`,
   `get_nameservers`, `set_nameservers`, `list_contact_sets`,
   `create_contact_set`, `set_default_contact_set`, `delete_contact_set`,
-  `get_billing`, `set_billing`, `list_payment_methods`. Account deletion
-  stays in the CLI and the web panel.
+  `get_billing`, `set_billing`, `list_payment_methods`, `cancel_registration`.
+  Account deletion stays in the CLI and the web panel.
 - **confirm=true is the --yes of MCP**: `create_order`, `cancel_order`,
   `update_record`, `delete_record`, `set_nameservers`, `get_auth_code`,
-  `set_domain_contacts`, `delete_contact_set` refuse without
-  `confirm: true`; `set_lock` needs it to unlock; `set_autorenew` needs it
-  to enable. Ask the human in chat first, exactly as with `--yes`.
+  `set_domain_contacts`, `delete_contact_set`, `cancel_registration` refuse
+  without `confirm: true`; `set_lock` needs it to unlock; `set_autorenew`
+  needs it to enable. Ask the human in chat first, exactly as with `--yes`.
 - **Payment is a human decision**: before the first `create_order` of a
   session, call `list_payment_methods`. If one is saved, ask the human:
   charge it (default — the order completes by itself, no browser), or pay
