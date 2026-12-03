@@ -257,5 +257,16 @@
   "requirements.long": "Lista los campos que exige el registro para este TLD (p. ej. intended-use de .cat, PIN de .it) y los avisos que hay que mostrar antes de registrar. Usa los nombres de campo con 'register --req campo=valor'. Una salida vacía significa que el TLD no tiene requisitos especiales.",
   "tldreq.none": "No hay requisitos especiales del registro para .{{.TLD}}.",
   "tldreq.notice": "Aviso del registro: {{.Text}}",
-  "tldreq.invalidOption": "Elige uno de los valores listados."
+  "tldreq.invalidOption": "Elige uno de los valores listados.",
+  "domains.cancelreg.short": "Elimina un dominio registrado hace poco dentro del período de gracia y devuelve el cobro",
+  "domains.cancelreg.long": "Cancela un registro hecho en los últimos días (el período de gracia del registro, que varía por TLD): el dominio se elimina en el upstream, el cobro original se devuelve al método de pago original y una factura rectificativa sustituye a la factura. EL DOMINIO SE ELIMINA y otros registradores pueden coger el nombre enseguida — esto no se puede deshacer. El servidor comprueba la elegibilidad primero y se niega (con el motivo) fuera del período de gracia.",
+  "domains.cancelreg.warning": "Esto ELIMINA {{.Name}} permanentmente y devuelve {{.Amount}} del pedido {{.Order}} al método de pago original. No se puede deshacer.",
+  "domains.cancelreg.invoice": "La factura {{.Invoice}} se sustituirá por una factura rectificativa.",
+  "domains.cancelreg.done": "Dominio {{.Name}} eliminado; pedido {{.Order}} devuelto. El reembolso llega a tu método de pago original en pocos días.",
+  "err.cancelreg.not_registration": "{{.Name}} no tiene ningún pedido de registro que cancelar (las renovaciones y transferencias no tienen reembolso de período de gracia).",
+  "err.cancelreg.outside_agp": "El período de gracia para {{.Name}} ha terminado — el registro solo devuelve registros de hace pocos días.",
+  "err.cancelreg.already_refunded": "El pedido de {{.Name}} ya está devuelto.",
+  "err.cancelreg.no_upstream_order": "No se encontró ningún pedido de registro upstream para {{.Name}}.",
+  "err.cancelreg.no_payment": "El pedido de {{.Name}} no tiene ningún pago completado que devolver.",
+  "err.cancelreg.unknown": "{{.Name}} no se puede cancelar ahora mismo."
 }

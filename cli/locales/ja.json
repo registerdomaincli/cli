@@ -257,5 +257,16 @@
   "requirements.long": "この TLD についてレジストリが求める入力フィールド（例: .cat の intended-use、.it の PIN）と、登録前に表示すべき注意書きを一覧表示します。フィールド名は 'register --req field=value' で使用します。出力が空の場合は特別な要件はありません。",
   "tldreq.none": ".{{.TLD}} に特別なレジストリ要件はありません。",
   "tldreq.notice": "レジストリの注意: {{.Text}}",
-  "tldreq.invalidOption": "一覧の値から 1 つ選んでください。"
+  "tldreq.invalidOption": "一覧の値から 1 つ選んでください。",
+  "domains.cancelreg.short": "猶予期間内に最近登録したドメインを削除し、請求を返金します",
+  "domains.cancelreg.long": "数日以内に行われた登録を取り消します（レジストリの猶予期間、TLDにより異なる）：ドメインは上流で削除され、元の請求は元の支払い方法に返金され、訂正請求書が元の請求書に代わります。ドメインは削除され、他のレジストラがすぐに名前を取得できます—取り消せません。サーバーはまず適格性を確認し、（理由付きで）猶予期間外は拒否します。",
+  "domains.cancelreg.warning": "これにより {{.Name}} は永久に削除され、注文 {{.Order}} の {{.Amount}} が元の支払い方法に返金されます。取り消せません。",
+  "domains.cancelreg.invoice": "請求書 {{.Invoice}} は訂正請求書に置き換えられます。",
+  "domains.cancelreg.done": "ドメイン {{.Name}} を削除し、注文 {{.Order}} を返金しました。返金は数日中に元の支払い方法に届きます。",
+  "err.cancelreg.not_registration": "{{.Name}} にはキャンセルできる登録注文がありません（更新およびトランスファーには猶予期間の返金がありません）。",
+  "err.cancelreg.outside_agp": "{{.Name}} の猶予期間は終了しました — レジストリは数日前の登録のみ返金します。",
+  "err.cancelreg.already_refunded": "{{.Name}} の注文はすでに返金済みです。",
+  "err.cancelreg.no_upstream_order": "{{.Name}} の上流の登録注文は見つかりませんでした。",
+  "err.cancelreg.no_payment": "{{.Name}} の注文には返金すべき完了済みの支払いがありません。",
+  "err.cancelreg.unknown": "{{.Name}} は今すぐキャンセルできません。"
 }

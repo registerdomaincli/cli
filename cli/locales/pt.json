@@ -257,5 +257,16 @@
   "requirements.long": "Lista os campos exigidos pelo registro para este TLD (p. ex. intended-use de .cat, PIN de .it) e os avisos a mostrar antes de registar. Use os nomes dos campos com 'register --req campo=valor'. Uma saída vazia significa que o TLD não tem requisitos especiais.",
   "tldreq.none": "Não há requisitos especiais do registro para .{{.TLD}}.",
   "tldreq.notice": "Aviso do registro: {{.Text}}",
-  "tldreq.invalidOption": "Escolha um dos valores listados."
+  "tldreq.invalidOption": "Escolha um dos valores listados.",
+  "domains.cancelreg.short": "Elimina um domínio registado recentemente dentro do período de tolerância e devolve a cobrança",
+  "domains.cancelreg.long": "Cancela um registo feito nos últimos dias (o período de tolerância do registo, que varia por TLD): o domínio é eliminado a montante, a cobrança original é devolvida ao método de pagamento original e uma fatura retificativa substitui a fatura. O DOMÍNIO É ELIMINADO e outros registadores podem ficar com o nome de imediato — isto não pode ser desfeito. O servidor verifica primeiro a elegibilidade e recusa (com o motivo) fora do período de tolerância.",
+  "domains.cancelreg.warning": "Isto ELIMINA {{.Name}} permanentemente e devolve {{.Amount}} do pedido {{.Order}} ao método de pagamento original. Não pode ser desfeito.",
+  "domains.cancelreg.invoice": "A fatura {{.Invoice}} será substituída por uma fatura retificativa.",
+  "domains.cancelreg.done": "Domínio {{.Name}} eliminado; pedido {{.Order}} devolvido. O reembolso chega ao seu método de pagamento original em poucos dias.",
+  "err.cancelreg.not_registration": "{{.Name}} não tem nenhum pedido de registo para cancelar (as renovações e transferências não têm reembolso de período de tolerância).",
+  "err.cancelreg.outside_agp": "O período de tolerância para {{.Name}} terminou — o registo só devolve registos com poucos dias.",
+  "err.cancelreg.already_refunded": "O pedido de {{.Name}} já está devolvido.",
+  "err.cancelreg.no_upstream_order": "Nenhum pedido de registo a montante foi encontrado para {{.Name}}.",
+  "err.cancelreg.no_payment": "O pedido de {{.Name}} não tem nenhum pagamento concluído a devolver.",
+  "err.cancelreg.unknown": "{{.Name}} não pode ser cancelado agora."
 }

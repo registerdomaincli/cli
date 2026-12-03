@@ -257,5 +257,16 @@
   "requirements.long": "Llista els camps que exigeix el registre per a aquest TLD (p. ex. intended-use de .cat, PIN de .it) i els avisos que cal mostrar abans de registrar. Usa els noms de camp amb 'register --req camp=valor'. Una sortida buida significa que el TLD no té requisits especials.",
   "tldreq.none": "No hi ha requisits especials del registre per a .{{.TLD}}.",
   "tldreq.notice": "Avís del registre: {{.Text}}",
-  "tldreq.invalidOption": "Tria un dels valors llistats."
+  "tldreq.invalidOption": "Tria un dels valors llistats.",
+  "domains.cancelreg.short": "Esborra un domini registrat fa poc dins el període de gràcia i retorna el cobrament",
+  "domains.cancelreg.long": "Cancel·la un registre fet en els últims dies (el període de gràcia del registre, que varia per TLD): el domini s'esborra a l'upstream, el cobrament original es retorna al mètode de pagament original i una factura rectificativa substitueix la factura. EL DOMINI S'ESBORRA i altres registradors poden agafar el nom de seguida — això no es pot desfer. El servidor comprova l'elegibilitat primer i es nega (amb el motiu) fora del període de gràcia.",
+  "domains.cancelreg.warning": "Això ESBORRA {{.Name}} permanentment i retorna {{.Amount}} de la comanda {{.Order}} al mètode de pagament original. No es pot desfer.",
+  "domains.cancelreg.invoice": "La factura {{.Invoice}} se substituirà per una factura rectificativa.",
+  "domains.cancelreg.done": "Domini {{.Name}} esborrat; comanda {{.Order}} retornada. El reemborsament arriba al teu mètode de pagament original en pocs dies.",
+  "err.cancelreg.not_registration": "{{.Name}} no té cap comanda de registre per cancel·lar (les renovacions i transferències no tenen reemborsament de període de gràcia).",
+  "err.cancelreg.outside_agp": "El període de gràcia per {{.Name}} ha acabat — el registre només retorna registres fets fa pocs dies.",
+  "err.cancelreg.already_refunded": "La comanda de {{.Name}} ja està retornada.",
+  "err.cancelreg.no_upstream_order": "No s'ha trobat cap comanda de registre upstream per {{.Name}}.",
+  "err.cancelreg.no_payment": "La comanda de {{.Name}} no té cap pagament completat per retornar.",
+  "err.cancelreg.unknown": "{{.Name}} no es pot cancel·lar ara mateix."
 }

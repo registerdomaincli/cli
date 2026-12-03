@@ -81,6 +81,7 @@ func newDomainsCmd(app *App) *cobra.Command {
 	cmd.AddCommand(newLockCmd(app, false))
 	cmd.AddCommand(newAutorenewCmd(app))
 	cmd.AddCommand(newDomainContactsCmd(app))
+	cmd.AddCommand(newCancelRegistrationCmd(app))
 	return cmd
 }
 

@@ -257,5 +257,16 @@
   "requirements.long": "Listet die Felder auf, die die Registry für diese TLD verlangt (z. B. intended-use für .cat, PIN für .it), sowie die Hinweise, die vor der Registrierung angezeigt werden müssen. Feldnamen mit 'register --req feld=wert' verwenden. Leere Ausgabe bedeutet: keine besonderen Anforderungen.",
   "tldreq.none": "Keine besonderen Anforderungen der Registry für .{{.TLD}}.",
   "tldreq.notice": "Registry-Hinweis: {{.Text}}",
-  "tldreq.invalidOption": "Wählen Sie einen der aufgelisteten Werte."
+  "tldreq.invalidOption": "Wählen Sie einen der aufgelisteten Werte.",
+  "domains.cancelreg.short": "Löscht eine recently registrierte Domain innerhalb der Kulanzfrist und erstattet die Abbuchung",
+  "domains.cancelreg.long": "Storniert eine in den letzten Tagen vorgenommene Registrierung (die Kulanzfrist der Registry, je TLD unterschiedlich): Die Domain wird upstream gelöscht, die ursprüngliche Abbuchung an das ursprüngliche Zahlungsmittel erstattet und eine Korrekturrechnung ersetzt die Rechnung. DIE DOMAIN WIRD GELÖSCHT und andere Registrare können den Namen sofort übernehmen — das kann nicht rückgängig gemacht werden. Der Server prüft zuerst die Berechtigung und verweigert (mit Grund) außerhalb der Kulanzfrist.",
+  "domains.cancelreg.warning": "Dies LÖSCHT {{.Name}} endgültig und erstattet {{.Amount}} für Auftrag {{.Order}} an das ursprüngliche Zahlungsmittel. Kann nicht rückgängig gemacht werden.",
+  "domains.cancelreg.invoice": "Die Rechnung {{.Invoice}} wird durch eine Korrekturrechnung ersetzt.",
+  "domains.cancelreg.done": "Domain {{.Name}} gelöscht; Auftrag {{.Order}} erstattet. Die Erstattung erreicht Ihr ursprüngliches Zahlungsmittel innerhalb weniger Tage.",
+  "err.cancelreg.not_registration": "{{.Name}} hat keinen zu stornierenden Registrierungsauftrag (Verlängerungen und Transfers haben keine Kulanzfrist-Erstattung).",
+  "err.cancelreg.outside_agp": "Die Kulanzfrist für {{.Name}} ist abgelaufen — die Registry erstattet nur wenige Tage alte Registrierungen.",
+  "err.cancelreg.already_refunded": "Der Auftrag von {{.Name}} ist bereits erstattet.",
+  "err.cancelreg.no_upstream_order": "Kein vorgelagerter Registrierungsauftrag für {{.Name}} gefunden.",
+  "err.cancelreg.no_payment": "Der Auftrag von {{.Name}} hat keine abgeschlossene Zahlung zu erstatten.",
+  "err.cancelreg.unknown": "{{.Name}} kann derzeit nicht storniert werden."
 }

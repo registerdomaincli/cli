@@ -257,5 +257,16 @@
   "requirements.long": "TLD honek erregistratzeko eskatzen dituen eremuak zerrendatzen ditu (adib. .cat-eko intended-use, .it-eko PIN) eta erregistratu aurretik erakutsi beharreko oharrak. Eremu-izenak erabili 'register --req eremu=balioa' komandoarekin. Irteera hutsa esaten du TLD honek baldintza berezirik ez duela.",
   "tldreq.none": "Ez dago .{{.TLD}}-rako erregistro-baldintza berezirik.",
   "tldreq.notice": "Erregistro-oharra: {{.Text}}",
-  "tldreq.invalidOption": "Aukeratu zerrendatutako balioetako bat."
+  "tldreq.invalidOption": "Aukeratu zerrendatutako balioetako bat.",
+  "domains.cancelreg.short": "Duela gutxi erregistratutako domeinu bat ezabatzen du graza-epean eta kobrantza itzultzen du",
+  "domains.cancelreg.long": "Azken egunetan egindako erregistro bat bertan behera uzten du (erregistroaren graza-epea, TLDaren arabera aldatzen da): domeinua upstream-en ezabatzen da, jatorrizko kobrantza jatorrizko ordainketa-metodora itzultzen da eta faktura zuzentzaile batek faktura ordezkatzen du. DOMEINUA EZABATU EGiten DA eta beste erregistratzaileek izena berehala har dezakete — hau ezin da desegin. Zerbitzariak lehenik elegibilita egiaztatzen du eta uko egiten dio (arrazoiarekin) graza-epez kanpo.",
+  "domains.cancelreg.warning": "Honek {{.Name}} betiko EZABATU eta {{.Amount}} itzultzen ditu {{.Order}} eskaeratik jatorrizko ordainketa-metodora. Ezin da desegin.",
+  "domains.cancelreg.invoice": "{{.Invoice}} faktura faktura zuzentzaile batek ordezkatuko du.",
+  "domains.cancelreg.done": "{{.Name}} domeinua ezabatu da; {{.Order}} eskaera itzuli da. Itzulera zure jatorrizko ordainketa-metodora iristen da egun gutxitan.",
+  "err.cancelreg.not_registration": "{{.Name}}-k ez du bertan behera uzteko erregistro-eskaerarik (berritze eta transferentziek ez dute graza-epearen itzulerarik).",
+  "err.cancelreg.outside_agp": "{{.Name}}-rako graza-epea amaitu da — erregistroak egun gutxirentzat erregistratutakoak besterik ez ditu itzultzen.",
+  "err.cancelreg.already_refunded": "{{.Name}}-ren eskaera jada itzulita dago.",
+  "err.cancelreg.no_upstream_order": "Ez da {{.Name}}-ren upstream erregistro-eskaerarik aurkitu.",
+  "err.cancelreg.no_payment": "{{.Name}}-ren eskaerak ez du ordainketa osaturik itzultzeko.",
+  "err.cancelreg.unknown": "{{.Name}} ezin da orain bertan behera utzi."
 }

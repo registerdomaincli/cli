@@ -255,6 +255,25 @@ func (c *Client) Domain(name string) (apitypes.Domain, error) {
 	return out, err
 }
 
+// CancelRegistrationEligible asks what cancelling the registration of a
+// just-registered domain would do (AGP delete + refund), before asking.
+// The server decides eligibility; the same shape answers ineligible with
+// the machine reason.
+func (c *Client) CancelRegistrationEligible(name string) (apitypes.CancelRegistrationEligibility, error) {
+	var out apitypes.CancelRegistrationEligibility
+	err := c.do(http.MethodGet, "/v1/domains/"+name+"/cancel-registration", nil, &out)
+	return out, err
+}
+
+// CancelRegistration deletes the upstream registration (add-grace-period
+// delete) and refunds the customer's original charge to the original
+// method. Irreversible; the caller has already shown the receipt.
+func (c *Client) CancelRegistration(name string) (apitypes.CancelRegistrationResponse, error) {
+	var out apitypes.CancelRegistrationResponse
+	err := c.do(http.MethodPost, "/v1/domains/"+name+"/cancel-registration", nil, &out)
+	return out, err
+}
+
 // AuthCode fetches the transfer (EPP) code of a domain.
 func (c *Client) AuthCode(name string) (apitypes.AuthCodeResponse, error) {
 	var out apitypes.AuthCodeResponse

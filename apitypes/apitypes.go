@@ -454,3 +454,29 @@ type APIError struct {
 	Error string `json:"error"`
 	Code  string `json:"code,omitempty"`
 }
+
+// CancelRegistrationEligibility is GET
+// /v1/domains/{name}/cancel-registration: what a registration cancellation
+// (AGP delete + refund) would do, answered before it is asked for. The
+// endpoint exists only while the upstream Add Grace Period still refunds
+// the registration; Eligible=false comes with a stable Reason plus a
+// localized Message. OrderID/InvoiceNumber/TotalCents/Currency carry the
+// receipt side when Eligible; TotalCents is whatever the provider actually
+// charged (net + tax after discounts), not the quote.
+type CancelRegistrationEligibility struct {
+	Domain        string `json:"domain"`
+	Eligible      bool   `json:"eligible"`
+	Reason        string `json:"reason,omitempty"` // not_registration | outside_agp | already_refunded | no_upstream_order | no_payment
+	Message       string `json:"message,omitempty"`
+	OrderID       string `json:"orderId,omitempty"`
+	InvoiceNumber string `json:"invoiceNumber,omitempty"`
+	TotalCents    int64  `json:"totalCents,omitempty"`
+	Currency      string `json:"currency,omitempty"`
+}
+
+// CancelRegistrationResponse is POST
+// /v1/domains/{name}/cancel-registration: the order it refunded.
+type CancelRegistrationResponse struct {
+	OrderID string `json:"orderId"`
+	Status  string `json:"status"` // refunded
+}

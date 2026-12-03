@@ -257,5 +257,16 @@
   "requirements.long": "Liste les champs exigés par le registre pour ce TLD (p. ex. intended-use de .cat, PIN de .it) et les avis à afficher avant l'enregistrement. Utilisez les noms de champs avec 'register --req champ=valeur'. Une sortie vide signifie qu'il n'y a pas d'exigence particulière.",
   "tldreq.none": "Aucune exigence particulière du registre pour .{{.TLD}}.",
   "tldreq.notice": "Avis du registre : {{.Text}}",
-  "tldreq.invalidOption": "Choisissez l'une des valeurs listées."
+  "tldreq.invalidOption": "Choisissez l'une des valeurs listées.",
+  "domains.cancelreg.short": "Supprime un domaine enregistré récemment pendant la période de grâce et rembourse le paiement",
+  "domains.cancelreg.long": "Annule un enregistrement fait ces derniers jours (la période de grâce du registre, variable selon le TLD) : le domaine est supprimé en amont, le paiement initial est remboursé au moyen de paiement initial et une facture rectificative remplace la facture. LE DOMAINE EST SUPPRIMÉ et d'autres registrars peuvent prendre le nom immédiatement — c'est irréversible. Le serveur vérifie d'abord l'éligibilité et refuse (avec le motif) hors période de grâce.",
+  "domains.cancelreg.warning": "Ceci SUPPRIME {{.Name}} définitivement et rembourse {{.Amount}} de la commande {{.Order}} au moyen de paiement initial. Irréversible.",
+  "domains.cancelreg.invoice": "La facture {{.Invoice}} sera remplacée par une facture rectificative.",
+  "domains.cancelreg.done": "Domaine {{.Name}} supprimé ; commande {{.Order}} remboursée. Le remboursement arrive sur votre moyen de paiement initial sous quelques jours.",
+  "err.cancelreg.not_registration": "{{.Name}} n'a aucune commande d'enregistrement à annuler (les renouvellements et transferts n'ont pas de remboursement de période de grâce).",
+  "err.cancelreg.outside_agp": "La période de grâce pour {{.Name}} est terminée — le registre ne rembourse que les enregistrements de quelques jours.",
+  "err.cancelreg.already_refunded": "La commande de {{.Name}} est déjà remboursée.",
+  "err.cancelreg.no_upstream_order": "Aucune commande d'enregistrement amont n'a été trouvée pour {{.Name}}.",
+  "err.cancelreg.no_payment": "La commande de {{.Name}} n'a aucun paiement complété à rembourser.",
+  "err.cancelreg.unknown": "{{.Name}} ne peut pas être annulé pour l'instant."
 }
