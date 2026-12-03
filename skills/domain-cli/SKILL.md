@@ -141,6 +141,21 @@ exits immediately with `missing required flag(s): …` — it never hangs.
   or the full flag set (`--first-name --last-name --email --phone --address1
   --city --zip --country`, optional `--organization --address2 --state`);
   `--save-contact <label>` persists them for reuse.
+- **Registry intake for special-requirement TLDs** (registration): some
+  registries demand extra answers — .cat requires an `intended-use`
+  (Catalan linguistic/cultural community), .it a PIN, .fr a birthplace,
+  and so on. `domain-cli requirements <tld>` lists the fields (name, type,
+  required, enum options) and any registry notices. For `register`, run it
+  for every TLD in the order FIRST, then pass the answers with `--req
+  field=value` (repeatable). The server validates them BEFORE payment and
+  rejects the order with a 422 `tld_requirements` error naming the missing
+  field — if register fails with that error, run `requirements <tld>` and
+  retry with the answers. Interactive humans get prompted per field;
+  agents without a TTY must supply every required field via `--req` (a
+  missing one fails naming the flag, never hangs). Example:
+  `domain-cli requirements cat` → `domain-cli register acme.cat --req
+  "intended-use=Communications in Catalan for my blog"` (plus the usual
+  registrant flags and `--yes` after price confirmation).
 - **Per-role WHOIS contacts** (registration/transfer): registries carry
   admin, tech and billing contacts besides the registrant. By default all
   three are the registrant (what almost everyone wants; privacy services
@@ -227,9 +242,13 @@ human to configure a connector and restart.
   access token is a normal dcl_ token. No token copying for the human.
   A static `Authorization: Bearer dcl_…` header keeps working too.
 - **Tools** mirror the CLI: `whoami`, `search_domains` (`tlds`/`limit`
-  filters), `list_tlds`, `quote`, `quote_domains` (price several domains in
+  filters), `list_tlds`, `get_tld_requirements` (registry intake fields for
+  special-requirement TLDs — run it per registration TLD before
+  create_order), `quote`, `quote_domains` (price several domains in
   one call), `create_order` (`domains[]` buys several domains in ONE
-  order: one payment; `discount_code` on the quote and order tools),
+  order: one payment; `discount_code` on the quote and order tools;
+  `tld_requirements` carries the intake answers, keys verbatim from
+  `get_tld_requirements`),
   `list_orders`, `get_order`, `get_invoice`, `cancel_order`,
   `list_domains`, `get_domain`, `set_lock`, `set_autorenew`,
   `get_auth_code`, `get_domain_contacts`, `set_domain_contacts`,
@@ -271,7 +290,8 @@ production).
 |---|---|
 | `domain-cli search <query> [--tlds com,net,...] [--limit N]` | Keyword search, or FQDN check when the query contains a dot. `--tlds` restricts the result to those TLDs (≤50, run `tlds` to see the catalog); `--limit` caps rows (default and ceiling 50). Prices are indicative; exact charge appears at `register`/`renew`/`transfer` confirm time. |
 | `domain-cli tlds [--group <slug>]` | List every sellable TLD with its curated intent groups (`local`, `business`, `tech`, `shop`, `creative`, `org`). `--group` filters the list. Use it to translate "domains in the user's region" into an exact `--tlds` set. |
-| `domain-cli register <domain...> [--years N] [--own-contact \| --contact <label>] [--role-admin <spec>] [--role-tech <spec>] [--role-billing <spec>] [--new-payment-method] [--dry-run]` | Quote → confirm → order → checkout in the human's browser → polls until paid/failed. With a saved payment method and no `--new-payment-method` the order is charged instantly (empty `checkoutUrl`, no browser). With SEVERAL domains they go into ONE order (one payment, one invoice with a line per domain). Prompts for registrant when no default contact set exists; offers to save it. |
+| `domain-cli requirements <tld>` | Registry intake fields a special-requirement TLD demands (.cat intended-use, .it PIN, .fr birthplace, ...) plus registry notices; empty output = no special requirements. Field names feed `register --req field=value`. The server validates the answers BEFORE payment and fails the order with `tld_requirements` naming the missing field. |
+| `domain-cli register <domain...> [--years N] [--own-contact \| --contact <label>] [--req field=value ...] [--role-admin <spec>] [--role-tech <spec>] [--role-billing <spec>] [--new-payment-method] [--dry-run]` | Quote → confirm → order → checkout in the human's browser → polls until paid/failed. With a saved payment method and no `--new-payment-method` the order is charged instantly (empty `checkoutUrl`, no browser). With SEVERAL domains they go into ONE order (one payment, one invoice with a line per domain). `--req` answers the registry intake fields from `requirements <tld>` (repeatable; required for TLDs like .cat/.it/.fr). Prompts for registrant when no default contact set exists; offers to save it. |
 | `domain-cli renew <domain> [--years N] [--new-payment-method]` | Same flow with `kind=renewal`. |
 | `domain-cli transfer <domain> --auth-code <code> [--contact <label>] [--own-contact] [--new-payment-method]` | Same flow with `kind=transfer`. Transfers take up to 7 days; watch `domain-cli orders`. `--auth-code` is a process argument other local users can read while the command runs: on a shared machine place the transfer through the MCP `create_order` tool (`kind=transfer`) instead. |
 | `domain-cli orders [--cancel <id>]` | List orders (status, invoice number, checkout URL) or cancel an open order. |
